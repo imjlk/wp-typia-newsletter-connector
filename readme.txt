@@ -4,7 +4,7 @@ Tags: newsletter, newspack, listmonk, email, campaigns
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,9 @@ Suggested privacy-policy text is available at
 https://github.com/imjlk/wp-typia-newsletter-connector/blob/main/docs/PRIVACY.md.
 
 == Changelog ==
+
+= 1.0.1 =
+* Changed: [7bfba51](https://github.com/imjlk/wp-typia-newsletter-connector/commit/7bfba510c216b575d81c823b9ed246d84dffe922) Declare WordPress 7.2 compatibility, run the local environment on WordPress 7.2, and update WPTypia to the published 7.2 toolchain (`wp-typia` 0.29.4, `@wp-typia/project-tools` 0.30.3, `@wp-typia/block-runtime` 0.11.2) along with Typia 15.5, ttsc 0.38, and the matching WordPress packages. — Thanks @imjlk!
 
 = 1.0.0 =
 * Changed: [5fd2f76](https://github.com/imjlk/wp-typia-newsletter-connector/commit/5fd2f76269d3830cef41c08891180ede205fc098) Promote the connector to its first stable WordPress.org release with WordPress 7.1 compatibility, verified Newspack Newsletters and Listmonk workflows, and complete directory artwork. — Thanks imjlk!
