@@ -1,14 +1,16 @@
 # Compatibility Notes
 
-Last verified: 2026-08-14 against WordPress 7.1 RC2. The declared compatibility
-target for 1.0.1 is WordPress 7.2.
+WordPress.org 1.0.1 was published on 2026-12-09 with `Tested up to: 7.2` in
+`readme.txt` only. The publish job ran type checks, lint, the Node release
+tests, PHPUnit through wp-env, Plugin Check, and packaging. It did not run
+Playwright or the Newspack and Listmonk smoke scripts.
 
 ## WordPress
 
-The 1.0.1 release targets WordPress 7.2. The behavior notes below are the last
-full Playwright verification, recorded against WordPress 7.1 RC2 with `WP_DEBUG`
-and `SCRIPT_DEBUG` enabled. Re-run the local smoke flows on WordPress 7.2 before
-publishing the WordPress.org package.
+The behavior notes below are the last full Playwright verification, recorded
+on 2026-08-14 against WordPress 7.1 RC2 with `WP_DEBUG` and `SCRIPT_DEBUG`
+enabled. `docs/RELEASING.md` still requires those wp-env and Playwright flows
+before a later `release/main` merge.
 
 - The Newspack newsletter post editor renders its content canvas in
   `iframe[name="editor-canvas"]`, while the connector's document settings panel
