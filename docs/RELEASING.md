@@ -31,6 +31,8 @@ When a changeset reaches `main`, the Release workflow:
 2. Runs `sampo release`.
 3. Synchronizes the resulting Composer version into `package.json`, the plugin
    PHP header, the runtime version constant, and the WordPress.org `Stable tag`.
+   `Tested up to` stays in `readme.txt` only. Plugin Check rejects that field
+   in the PHP header.
 4. Updates `CHANGELOG.md` and the current `readme.txt` changelog entry.
 5. Creates or refreshes the `release/main` pull request.
 
