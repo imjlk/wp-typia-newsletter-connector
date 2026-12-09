@@ -6,6 +6,7 @@ vendor/
 
 # Build
 .phpunit.result.cache
+.ttsc-cache/
 artifacts/
 build/
 dist/

@@ -14,7 +14,7 @@
 		"isolatedModules": true,
 		"noEmit": true,
 		"allowJs": true,
-		"paths": { "*": [ "./*" ] },
+		"paths": {},
 		"types": [ "node", "wordpress__block-editor", "wordpress__blocks" ]
 	},
 	"include": [
