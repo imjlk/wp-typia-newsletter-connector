@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       WPTypia Email Service Provider Connector for Newspack Newsletters with Listmonk
  * Description:       Companion ESP provider for sending Newspack Newsletters campaigns with Listmonk.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.7
  * Requires Plugins:  newspack-newsletters
  * Tested up to:      7.2
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEWSPACK_LISTMONK_CONNECTOR_VERSION', '1.0.0' );
+define( 'NEWSPACK_LISTMONK_CONNECTOR_VERSION', '1.0.1' );
 define( 'NEWSPACK_LISTMONK_CONNECTOR_FILE', __FILE__ );
 define( 'NEWSPACK_LISTMONK_CONNECTOR_DIR', __DIR__ );
 
