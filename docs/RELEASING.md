@@ -39,6 +39,24 @@ changesets merged while it is open will refresh the same release branch.
 Sampo also refreshes `composer.lock` after updating the Composer package
 version.
 
+## Confirm the target WordPress core
+
+Merging `release/main` publishes the plugin. That job runs type checks, lint,
+PHP tests, Plugin Check, and packaging validation. It does not run the local
+wp-env or Playwright flows. Before merging it, run those flows against the core
+selected in `.wp-env.json`. The commands and what each one covers are in
+`docs/INTEGRATION-TESTING.md`. `docs/COMPATIBILITY.md` records the last full
+verification.
+
+```bash
+pnpm run env:start
+pnpm run smoke:newspack
+pnpm run env:stop
+```
+
+Live Listmonk checks use `pnpm run smoke:listmonk:local` and the `e2e:*:local`
+scripts. They need the local Listmonk stack described in the integration guide.
+
 ## Publish a release
 
 Merging the `release/main` pull request starts publication from its merge

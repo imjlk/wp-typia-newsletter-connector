@@ -2,7 +2,7 @@
 Contributors: imjlk
 Tags: newsletter, newspack, listmonk, email, campaigns
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
 Stable tag: 1.0.0
 License: GPL-2.0-or-later
