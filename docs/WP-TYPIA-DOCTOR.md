@@ -1,6 +1,6 @@
 # wp-typia Doctor Notes
 
-This workspace tracks the published `wp-typia@0.28.0` toolchain, but the CLI
+This workspace tracks the published `wp-typia@0.29.4` toolchain, but the CLI
 binary is not installed as a direct project dependency. Use the pinned doctor
 wrapper instead of `pnpm exec wp-typia`:
 
@@ -11,21 +11,19 @@ pnpm run doctor:wp-typia
 The wrapper runs:
 
 ```bash
-pnpm dlx wp-typia@0.28.0 doctor --format json
+pnpm dlx wp-typia@0.29.4 doctor --format json
 ```
 
 ## Toolchain Matrix
 
-`@wp-typia/block-runtime@0.10.1` enforces a supported toolchain matrix via
+`@wp-typia/block-runtime@0.11.2` enforces a supported toolchain matrix via
 `assertTypiaWebpackCompatibility`, checked on every `pnpm run build`:
 
-- `typia` 13.x
-- `ttsc` 0.26.x
+- `typia` 15.x with matching `ttsc` and `@ttsc/unplugin` 0.38.x
 - `typescript` 7.x
-- `@ttsc/lint` 0.26.2
-- `@ttsc/unplugin` 0.26.x
-- `@wp-typia/ttsc-lint-plugin-wp` 0.2.x
-- `@wordpress/scripts` 30.x with webpack 5.x
+- `@ttsc/lint` 0.38.1
+- `@wp-typia/ttsc-lint-plugin-wp` 0.6.x
+- `@wordpress/scripts` 35.x with webpack 5.x
 
 A mismatch in any of these raises before webpack runs. The matrix is satisfied
 by the pinned `package.json` devDependencies; do not silently downgrade any of
@@ -45,7 +43,7 @@ aliases. This avoids implying that the code gate is lint-only when it also
 enforces TypeScript diagnostics and generated-artifact consistency. The
 project-owned `format` script remains independent from these read-only checks.
 
-`postinstall` applies the version-pinned `@ttsc/lint@0.26.2` compatibility
+`postinstall` applies the version-pinned `@ttsc/lint@0.38.1` compatibility
 repair shipped by the wp-typia adoption layer. The script fails closed on any
 unexpected package version or source shape so an upstream upgrade cannot
 silently retain an obsolete patch.

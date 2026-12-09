@@ -1,10 +1,14 @@
 # Compatibility Notes
 
-Last verified: 2026-08-14
+Last verified: 2026-08-14 against WordPress 7.1 RC2. The declared compatibility
+target for 1.0.1 is WordPress 7.2.
 
 ## WordPress
 
-Verified against WordPress 7.1 RC2 with `WP_DEBUG` and `SCRIPT_DEBUG` enabled.
+The 1.0.1 release targets WordPress 7.2. The behavior notes below are the last
+full Playwright verification, recorded against WordPress 7.1 RC2 with `WP_DEBUG`
+and `SCRIPT_DEBUG` enabled. Re-run the local smoke flows on WordPress 7.2 before
+publishing the WordPress.org package.
 
 - The Newspack newsletter post editor renders its content canvas in
   `iframe[name="editor-canvas"]`, while the connector's document settings panel

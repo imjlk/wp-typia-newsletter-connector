@@ -18,10 +18,14 @@ const copiedPaths = [
 	'package.json',
 	'linthost/rules_format_trailing_comma.go',
 	'linthost/config.go',
-	'src/index.ts',
-	'lib/index.js',
+	'src/createTtscPlugin.ts',
+	'lib/createTtscPlugin.js',
 ];
-const bufferPaths = [ 'linthost/config.go', 'src/index.ts', 'lib/index.js' ];
+const bufferPaths = [
+	'linthost/config.go',
+	'src/createTtscPlugin.ts',
+	'lib/createTtscPlugin.js',
+];
 const unpatchedParentGuard = `    list := node.Parent.TypeParameterList()
     if list == nil || len(list.Nodes) == 0 || list.Nodes[len(list.Nodes)-1] != node {
       return
@@ -144,7 +148,7 @@ test( 'compatibility repairs are recoverable and idempotent', ( t ) => {
 	const { fixtureRoot, packageRoot, rulePath } = createFixture();
 	t.after( () => fs.rmSync( fixtureRoot, { force: true, recursive: true } ) );
 
-	const indexPath = path.join( packageRoot, 'src', 'index.ts' );
+	const indexPath = path.join( packageRoot, 'src', 'createTtscPlugin.ts' );
 	const staleTemporaryPath = `${ indexPath }.wp-typia-12345.tmp`;
 	const freshTemporaryPath = `${ indexPath }.wp-typia-67890.tmp`;
 	fs.writeFileSync( staleTemporaryPath, 'stale' );
@@ -167,7 +171,7 @@ test( 'compatibility repairs are recoverable and idempotent', ( t ) => {
 		),
 		true
 	);
-	const runtimePath = path.join( packageRoot, 'lib', 'index.js' );
+	const runtimePath = path.join( packageRoot, 'lib', 'createTtscPlugin.js' );
 	const patchedRuntime = fs.readFileSync( runtimePath, 'utf8' );
 	assert.equal(
 		patchedRuntime.match( /let target: Buffer = Buffer\.alloc\(0\);/gu )
@@ -199,7 +203,7 @@ test( 'unexpected Buffer annotations fail with recovery guidance', ( t ) => {
 	const { fixtureRoot, packageRoot } = createFixture();
 	t.after( () => fs.rmSync( fixtureRoot, { force: true, recursive: true } ) );
 
-	const indexPath = path.join( packageRoot, 'src', 'index.ts' );
+	const indexPath = path.join( packageRoot, 'src', 'createTtscPlugin.ts' );
 	const source = fs.readFileSync( indexPath, 'utf8' );
 	const modifiedSource = source.replace(
 		'let target = Buffer.alloc(0);',
@@ -219,7 +223,10 @@ test( 'unexpected Buffer annotations fail with recovery guidance', ( t ) => {
 		result.stderr,
 		/unexpected type annotation 'Uint8Array'/u
 	);
-	assert.match( result.stderr, /Re-run pnpm install/u );
+	assert.match(
+		result.stderr,
+		/Re-run the project's package-manager install command/u
+	);
 } );
 
 test( 'production-only installs skip an absent lint dependency', ( t ) => {

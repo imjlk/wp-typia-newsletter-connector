@@ -2,7 +2,7 @@
 Contributors: imjlk
 Tags: newsletter, newspack, listmonk, email, campaigns
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
 Stable tag: 1.0.0
 License: GPL-2.0-or-later
@@ -68,7 +68,7 @@ https://github.com/imjlk/wp-typia-newsletter-connector/blob/main/docs/SETUP.md.
 == Screenshots ==
 
 1. Configure the Listmonk API connection, sender defaults, template, and target list IDs from the WordPress settings screen.
-2. Compose a newsletter in the WordPress 7.1 iframed editor while reviewing the connected Listmonk campaign status and analytics.
+2. Compose a newsletter in the WordPress 7.2 iframed editor while reviewing the connected Listmonk campaign status and analytics.
 3. Select a Listmonk audience, sync the campaign, send a test email, and inspect the generated HTML and payload without leaving the editor.
 
 == Privacy and Uninstall ==
